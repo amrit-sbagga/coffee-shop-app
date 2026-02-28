@@ -10,7 +10,7 @@ import CartItem from '../components/CartItem';
 
 const CartScreen = ({navigation, route}: any) => {
   const CartList = useStore((state: any) => state.CartList);
-  console.log("CartList = ", CartList.length);
+  //console.log("CartList = ", CartList.length);
 
   const CartPrice = useStore((state: any) => state.CartPrice);
   const incrementCartItemQuantity = useStore(
