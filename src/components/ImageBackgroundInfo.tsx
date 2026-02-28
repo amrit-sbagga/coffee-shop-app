@@ -12,7 +12,7 @@ import CustomIcon from './CustomIcon';
 import { BORDERRADIUS, COLORS, FONTFAMILY, FONTSIZE, SPACING } from '../theme';
 
 interface ImageBackgroundInfoProps {
-  EnableBackHandler: boolean;
+  enableBackHandler: boolean;
   imagelink_portrait: ImageProps;
   type: string;
   id: string;
@@ -23,12 +23,12 @@ interface ImageBackgroundInfoProps {
   average_rating: number;
   ratings_count: string;
   roasted: string;
-  BackHandler?: any;
-  ToggleFavourite: any;
+  backHandler?: any;
+  toggleFavourite: any;
 }
 
 const ImageBackgroundInfo: React.FC<ImageBackgroundInfoProps> = ({
-  EnableBackHandler,
+  enableBackHandler,
   imagelink_portrait,
   type,
   id,
@@ -39,19 +39,19 @@ const ImageBackgroundInfo: React.FC<ImageBackgroundInfoProps> = ({
   average_rating,
   ratings_count,
   roasted,
-  BackHandler,
-  ToggleFavourite,
+  backHandler,
+  toggleFavourite,
 }) => {
   return (
     <View>
       <ImageBackground
         source={imagelink_portrait}
         style={styles.ItemBackgroundImage}>
-        {EnableBackHandler ? (
+        {enableBackHandler ? (
           <View style={styles.ImageHeaderBarContainerWithBack}>
             <TouchableOpacity
               onPress={() => {
-                BackHandler();
+                backHandler();
               }}>
               <GradientBGIcon
                 name="left"
@@ -61,7 +61,7 @@ const ImageBackgroundInfo: React.FC<ImageBackgroundInfoProps> = ({
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() => {
-                ToggleFavourite(favourite, type, id);
+                toggleFavourite(favourite, type, id);
               }}>
               <GradientBGIcon
                 name="like"
@@ -76,7 +76,7 @@ const ImageBackgroundInfo: React.FC<ImageBackgroundInfoProps> = ({
           <View style={styles.ImageHeaderBarContainerWithoutBack}>
             <TouchableOpacity
               onPress={() => {
-                ToggleFavourite(favourite, type, id);
+                toggleFavourite(favourite, type, id);
               }}>
               <GradientBGIcon
                 name="like"

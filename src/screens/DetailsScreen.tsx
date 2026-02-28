@@ -62,7 +62,7 @@ const DetailsScreen = ({navigation, route} : any) => {
         contentContainerStyle={styles.ScrollViewFlex}>
 
         <ImageBackgroundInfo
-          EnableBackHandler={true}
+          enableBackHandler={true}
           imagelink_portrait={ItemOfIndex.imagelink_portrait}
           type={ItemOfIndex.type}
           id={ItemOfIndex.id}
@@ -73,8 +73,8 @@ const DetailsScreen = ({navigation, route} : any) => {
           average_rating={ItemOfIndex.average_rating}
           ratings_count={ItemOfIndex.ratings_count}
           roasted={ItemOfIndex.roasted}
-          BackHandler={BackHandler}
-          ToggleFavourite={ToggleFavourite}
+          backHandler={BackHandler}
+          toggleFavourite={ToggleFavourite}
         />
 
         <View style={styles.FooterInfoArea}>
