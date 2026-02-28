@@ -3,6 +3,7 @@ import React, { useState } from 'react'
 import { BORDERRADIUS, COLORS, FONTFAMILY, FONTSIZE, SPACING } from '../theme';
 import ImageBackgroundInfo from '../components/ImageBackgroundInfo';
 import { useStore } from '../store/store';
+import PaymentFooter from '../components/PaymentFooter';
 
 const DetailsScreen = ({navigation, route} : any) => {
   //console.log("route = ", route.params);
@@ -134,6 +135,23 @@ const DetailsScreen = ({navigation, route} : any) => {
             ))}
           </View>
         </View>
+
+        <PaymentFooter
+          price={price}
+          buttonTitle="Add to Cart"
+          buttonPressHandler={() => {
+            addToCartHandler({
+              id: ItemOfIndex.id,
+              index: ItemOfIndex.index,
+              name: ItemOfIndex.name,
+              roasted: ItemOfIndex.roasted,
+              imagelink_square: ItemOfIndex.imagelink_square,
+              special_ingredient: ItemOfIndex.special_ingredient,
+              type: ItemOfIndex.type,
+              price: price,
+            });
+          }}
+        />
       </ScrollView>
     </View>
   )
