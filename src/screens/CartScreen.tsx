@@ -6,6 +6,7 @@ import { COLORS, SPACING } from '../theme';
 import HeaderBar from '../components/HeaderBar';
 import EmptyListAnimation from '../components/EmptyListAnimation';
 import PaymentFooter from '../components/PaymentFooter';
+import CartItem from '../components/CartItem';
 
 const CartScreen = ({navigation, route}: any) => {
   const CartList = useStore((state: any) => state.CartList);
@@ -61,7 +62,21 @@ const CartScreen = ({navigation, route}: any) => {
                     });
                   }}
                   key={data.id}>
-                  
+                  <CartItem
+                    id={data.id}
+                    name={data.name}
+                    imagelink_square={data.imagelink_square}
+                    special_ingredient={data.special_ingredient}
+                    roasted={data.roasted}
+                    prices={data.prices}
+                    type={data.type}
+                    incrementCartItemQuantityHandler={
+                      incrementCartItemQuantityHandler
+                    }
+                    decrementCartItemQuantityHandler={
+                      decrementCartItemQuantityHandler
+                    }
+                  />
                 </TouchableOpacity>
               ))}
             </View>
