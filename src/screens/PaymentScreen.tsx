@@ -7,6 +7,7 @@ import GradientBGIcon from '../components/GradientBGIcon';
 import LinearGradient from 'react-native-linear-gradient';
 import CustomIcon from '../components/CustomIcon';
 import PaymentMethod from '../components/PaymentMethod';
+import PopUpAnimation from '../components/PopUpAnimation';
 
 const PaymentList = [
   {
@@ -31,9 +32,7 @@ const PaymentList = [
   },
 ];
 
-
 const PaymentScreen = ({navigation, route}: any) => {
-
   const calculateCartPrice = useStore((state: any) => state.calculateCartPrice);
   const addToOrderHistoryListFromCart = useStore(
     (state: any) => state.addToOrderHistoryListFromCart,
@@ -56,6 +55,14 @@ const PaymentScreen = ({navigation, route}: any) => {
     <View style={styles.ScreenContainer}>
        <StatusBar backgroundColor={COLORS.primaryBlackHex} />
 
+       {showAnimation ? (
+          <PopUpAnimation
+             style={styles.LottieAnimation}
+             source={require('../lottie/successful.json')}
+          />
+       ) : (
+          <></>
+       )}
 
        <ScrollView
         showsVerticalScrollIndicator={false}
@@ -150,7 +157,6 @@ const PaymentScreen = ({navigation, route}: any) => {
               </TouchableOpacity>
             ))}
           </View>
-
         </ScrollView>
 
        <PaymentFooter
